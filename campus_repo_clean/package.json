@@ -1,0 +1,30 @@
+{
+  "name": "campus-lost-and-found",
+  "version": "1.0.0",
+  "description": "Campus Lost & Found - Microservices Backend Implementation",
+  "scripts": {
+    "test:health": "node backend/test-health.js",
+    "test:auth": "node backend/test-auth-unit.js",
+    "test:api": "node backend/test-api-suite.js",
+    "start:auth": "node backend/services/auth-service/src/server.js",
+    "start:item": "node backend/services/item-service/src/server.js",
+    "start:claim": "node backend/services/claim-service/src/server.js",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "dev:all": "node backend/node_modules/concurrently/dist/bin/concurrently.js -n AUTH,ITEM,CLAIM,WEB -c blue,green,magenta,cyan \"npm run start:auth\" \"npm run start:item\" \"npm run start:claim\" \"npm run dev:frontend\"",
+    "docker:up": "docker compose up --build -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f"
+  },
+  "keywords": [
+    "campus-lost-and-found",
+    "microservices",
+    "express",
+    "postgresql",
+    "redis",
+    "jwt",
+    "docker"
+  ],
+  "author": "Jai Gupta (Enrollment: S24CSEU0683)",
+  "license": "ISC"
+}
